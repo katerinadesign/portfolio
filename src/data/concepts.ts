@@ -55,6 +55,11 @@ export interface Concept {
   route?: string
   /** Описание для страницы проекта (длиннее, чем summary в карточке) */
   intro?: string
+  /**
+   * Длинный макет (лендинг целиком) — на странице проекта в натуральную высоту, на всю ширину.
+   * Нарезан на куски: webp не бывает выше 16383px, а куски подгружаются по мере прокрутки
+   */
+  longread?: ConceptImage[]
 }
 
 // TODO: моки — заменить реальными концептами, обложками и описаниями
@@ -228,6 +233,30 @@ export const concepts: Concept[] = [
     platform: 'Web, iOS',
     cover: 'from-white to-accent',
     sections: mockSections,
+  },
+  {
+    // Сайт студии интерьеров с Behance: обложка проекта и лента макетов (1920×25073, 9 кусков)
+    slug: 'art-inside',
+    title: 'ART INSIDE',
+    summary: 'Сайт студии дизайна интерьеров',
+    intro:
+      'Сайт студии дизайна интерьеров ArtInside: главная, каталог проектов, страница проекта, «О студии» и статьи. Десктоп и мобильная версия, фирменный стиль в красном, белом и сером',
+    year: '2025',
+    platform: 'Web',
+    cover: 'from-brand/40 to-accent/60',
+    image: {
+      src: 'images/concepts/art-inside-cover.webp',
+      width: 1212,
+      height: 948,
+      alt: 'Обложка проекта ART INSIDE: шапка с логотипом студии и сайт на экране телефона',
+    },
+    longread: Array.from({ length: 9 }, (_, i) => ({
+      src: `images/concepts/art-inside-${i + 1}.webp`,
+      width: 1920,
+      height: i === 8 ? 2785 : 2786,
+      alt: i === 0 ? 'Макеты сайта ART INSIDE: главная, каталог, страница проекта, «О студии» и статьи' : '',
+    })),
+    sections: [],
   },
 ]
 

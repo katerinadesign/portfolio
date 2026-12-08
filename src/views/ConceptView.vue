@@ -7,6 +7,8 @@ import { concepts as allConcepts } from '@/data/concepts'
 
 const props = defineProps<{ slug: string }>()
 
+const baseUrl = import.meta.env.BASE_URL
+
 // Проекты с отдельной страницей кейса (Mindset) здесь не показываются
 const concepts = allConcepts.filter((c) => !c.route)
 const concept = computed(() => concepts.find((c) => c.slug === props.slug))
@@ -29,8 +31,9 @@ const concept = computed(() => concepts.find((c) => c.slug === props.slug))
       </div>
     </section>
 
-    <!-- Экраны концепта — на всю ширину -->
-    <ConceptStage v-if="concept.image" :image="concept.image" />
+    <!-- Экраны концепта — на всю ширину. Если есть лента макетов, обложка остаётся только в карточке на главной -->
+    <template v-if="concept.longread" />
+    <ConceptStage v-else-if="concept.image" :image="concept.image" />
     <div
       v-else
       class="flex h-64 w-full items-center justify-center rounded-[32px] bg-linear-to-br brightness-75 sm:h-[560px]"
@@ -41,6 +44,22 @@ const concept = computed(() => concepts.find((c) => c.slug === props.slug))
 
     <!-- Дополнительные экраны — без подписей -->
     <ConceptStage v-for="shot in concept.gallery" :key="shot.src" :image="shot" lazy />
+
+    <!-- Длинный макет: куски встык, в натуральную высоту -->
+    <div v-if="concept.longread" class="overflow-hidden rounded-[32px] bg-white p-2 sm:p-3">
+      <div class="overflow-hidden rounded-[22px]">
+        <img
+          v-for="part in concept.longread"
+          :key="part.src"
+          :src="`${baseUrl}${part.src}`"
+          :width="part.width"
+          :height="part.height"
+          :alt="part.alt"
+          loading="lazy"
+          class="block h-auto w-full"
+        />
+      </div>
+    </div>
 
     <section
       v-for="section in concept.sections"
