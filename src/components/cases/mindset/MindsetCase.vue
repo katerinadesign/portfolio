@@ -6,6 +6,8 @@ import PixelWord from '@/components/cases/mindset/PixelWord.vue'
 import MindsetPhone, { type MindsetScreen } from '@/components/cases/mindset/MindsetPhone.vue'
 import './board.css'
 
+const baseUrl = import.meta.env.BASE_URL
+
 /**
  * Кейс Mindset: от выбора психолога до первой консультации.
  * Длинная доска из разделов. Цифры — по резюме (обновлено 25.09.2026)
@@ -125,9 +127,20 @@ const navTabs = [
   { title: 'Аккаунт', text: 'данные и записи' },
 ]
 
-const solutions: { screen: MindsetScreen; label: string; title: string; points: { b: string; t?: string }[] }[] = [
+const solutions: {
+  screen: MindsetScreen
+  /** Экран из макета вместо свёрстанного кодом */
+  image?: { src: string; alt: string }
+  label: string
+  title: string
+  points: { b: string; t?: string }[]
+}[] = [
   {
     screen: 'filters',
+    image: {
+      src: 'images/concepts/mindset-filters.webp',
+      alt: 'Фильтры каталога: подход, тема консультации, стаж и рейтинг от 4,7',
+    },
     label: '01 · Каталог',
     title: 'Сузить выбор вместо просмотра всех',
     points: [
@@ -138,6 +151,10 @@ const solutions: { screen: MindsetScreen; label: string; title: string; points: 
   },
   {
     screen: 'catalog',
+    image: {
+      src: 'images/concepts/mindset-catalog.webp',
+      alt: 'Каталог психологов: в карточке рейтинг, подход, ближайшая запись и цена',
+    },
     label: '02 · Карточка',
     title: 'Сравнить, не открывая профиль',
     points: [
@@ -148,6 +165,10 @@ const solutions: { screen: MindsetScreen; label: string; title: string; points: 
   },
   {
     screen: 'profile',
+    image: {
+      src: 'images/concepts/mindset-profile.webp',
+      alt: 'Страница психолога: фото, рейтинг, цена за 50 минут, опыт, дипломы и подход',
+    },
     label: '03 · Профиль',
     title: 'Квалификация смысловыми блоками',
     points: [
@@ -158,6 +179,10 @@ const solutions: { screen: MindsetScreen; label: string; title: string; points: 
   },
   {
     screen: 'booking',
+    image: {
+      src: 'images/concepts/mindset-booking.webp',
+      alt: 'Запись: мини-карточка психолога, календарь с выбранной датой, свободное время и кнопка оплаты',
+    },
     label: '04 · Запись',
     title: 'Линейный сценарий без возвратов',
     points: [
@@ -223,7 +248,7 @@ const links = [
       </button>
     </div>
 
-    <!-- Обложка: заголовок, большой телефон с каталогом, ключевые факты -->
+    <!-- Обложка: заголовок, большой телефон с главным экраном, ключевые факты -->
     <section class="mb-cover">
       <div class="mb-cv-left">
         <div class="flex flex-col items-start gap-5">
@@ -236,36 +261,13 @@ const links = [
         <div class="mb-cv-foot">Mental <b>HealthTech</b></div>
       </div>
 
-      <div class="mb-cv-phone mb-bigph" role="img" aria-label="Каталог психологов в приложении Mindset">
-        <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
-        <h4>Психологи</h4>
-        <div class="mb-grid4">
-          <div class="mb-gt t1">
-            Анна Лебедева<small>КПТ · 7 лет</small>
-            <div class="big">4,9</div>
-            <div class="ticks"></div>
-            <div class="ft"><span>Сегодня 19:00</span></div>
-          </div>
-          <div class="mb-gt t2">
-            Стоимость<small>до 3 000 ₽</small>
-            <div class="big">2800<sup>₽</sup></div>
-            <div class="ticks"></div>
-            <div class="ft"><span>50 минут</span><span>сессия</span></div>
-          </div>
-          <div class="mb-gt t3">
-            Опыт<small>практики</small>
-            <div class="ring">7</div>
-            <div class="ft"><span>лет</span></div>
-          </div>
-          <div class="mb-gt t4">
-            Ближайшее<small>время</small>
-            <div class="orb"></div>
-            <div class="ticks"></div>
-            <div class="ft"><span>19:00</span></div>
-          </div>
-        </div>
-        <div class="ctrl"><i>✕</i><span>Фильтры</span><i class="w">✓</i></div>
-        <div class="pg"><i></i><i></i></div>
+      <div class="mb-cv-phone mb-bigph">
+        <img
+          :src="`${baseUrl}images/concepts/mindset-home.webp`"
+          width="884"
+          height="1904"
+          alt="Главный экран приложения Mindset до входа: подбор психолога, как это работает и ответы на частые вопросы"
+        />
       </div>
 
       <div class="mb-cv-right">
@@ -512,7 +514,7 @@ const links = [
       </div>
       <div class="mb-sols">
         <div v-for="sol in solutions" :key="sol.screen" class="mb-sol">
-          <MindsetPhone :screen="sol.screen" />
+          <MindsetPhone :screen="sol.screen" :image="sol.image" />
           <span class="mb-sn">{{ sol.label }}</span>
           <h4>{{ sol.title }}</h4>
           <ul>
@@ -523,7 +525,13 @@ const links = [
         </div>
       </div>
       <div class="mb-finale">
-        <MindsetPhone screen="done" />
+        <MindsetPhone
+          screen="done"
+          :image="{
+            src: 'images/concepts/mindset-paid.webp',
+            alt: 'Сессия оплачена: дата и время, списанная сумма, кнопки «В мои сессии» и «На главную»',
+          }"
+        />
         <div class="mb-fin-t">
           <span class="mb-kick">Финал сценария</span>
           <h3>«Вы записаны» — и сразу понятно, что дальше</h3>
