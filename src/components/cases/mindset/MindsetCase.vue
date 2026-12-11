@@ -275,9 +275,21 @@ const links = [
         </div>
       </div>
       <div class="mb-fan">
-        <MindsetPhone screen="filters" class="f1" />
-        <MindsetPhone screen="profile" class="f2" />
-        <MindsetPhone screen="done" class="f3" />
+        <MindsetPhone
+          screen="filters"
+          class="f1"
+          :image="{ src: 'images/concepts/mindset-quiz-start.webp', alt: 'Старт анкеты: 5 коротких вопросов для подбора психолога' }"
+        />
+        <MindsetPhone
+          screen="catalog"
+          class="f2"
+          :image="{ src: 'images/concepts/mindset-matched.webp', alt: 'Главный экран: психологи, подобранные по ответам в анкете' }"
+        />
+        <MindsetPhone
+          screen="filters"
+          class="f3"
+          :image="{ src: 'images/concepts/mindset-quiz-step.webp', alt: 'Вопрос анкеты: как давно это беспокоит' }"
+        />
       </div>
     </section>
 
