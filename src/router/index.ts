@@ -35,6 +35,11 @@ const router = createRouter({
       component: () => import('@/views/MindsetView.vue'),
     },
     {
+      path: '/projects/staylo',
+      name: 'staylo',
+      component: () => import('@/views/StayloView.vue'),
+    },
+    {
       // Заглушка для несуществующих маршрутов
       path: '/:pathMatch(.*)*',
       name: 'not-found',

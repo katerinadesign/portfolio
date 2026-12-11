@@ -172,17 +172,7 @@ export const concepts: Concept[] = [
     sections: [],
   },
   {
-    slug: 'meditation',
-    title: 'Медитации',
-    summary: 'Приложение для ежедневных практик',
-    year: '2026',
-    platform: 'iOS, Android',
-    cover: 'from-accent to-brand/30',
-    sections: mockSections,
-  },
-  {
-    // Отдельная страница кейса (views/MindsetView.vue), секции не нужны.
-    // Третьим в списке — в сетке встаёт в широкую колонку под карточкой «Концепты»
+    // Отдельная страница кейса (views/MindsetView.vue), секции не нужны
     slug: 'mindset',
     title: 'Mindset',
     summary: 'Онлайн-консультации с психологами',
@@ -199,13 +189,15 @@ export const concepts: Concept[] = [
     route: 'mindset',
   },
   {
-    slug: 'fintech-dashboard',
-    title: 'Финтех-дашборд',
-    summary: 'Личный кабинет для управления финансами',
-    year: '2025',
-    platform: 'Web',
+    // Отдельная страница кейса (views/StayloView.vue), секции не нужны
+    slug: 'staylo',
+    title: 'Staylo',
+    summary: 'Бронирование жилья без неожиданных расходов',
+    year: '2025', // TODO: уточнить год
+    platform: 'Web', // TODO: уточнить платформу
     cover: 'from-brand/20 to-brand/60',
-    sections: mockSections,
+    sections: [],
+    route: 'staylo',
   },
   {
     slug: 'habit-tracker',

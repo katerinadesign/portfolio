@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import Pill from '@/components/Pill.vue'
 import PixelWord from '@/components/cases/mindset/PixelWord.vue'
@@ -12,27 +11,6 @@ const baseUrl = import.meta.env.BASE_URL
  * Кейс Mindset: от выбора психолога до первой консультации.
  * Длинная доска из разделов. Цифры — по резюме (обновлено 25.09.2026)
  */
-
-// ВРЕМЕННО: варианты вёрстки — доска, стекло или на фоне (стили — в конце board.css)
-type View = 'board' | 'glass' | 'open'
-const VIEWS: { id: View; label: string }[] = [
-  { id: 'board', label: 'Доска' },
-  { id: 'glass', label: 'Стекло' },
-  { id: 'open', label: 'На фоне' },
-]
-const readView = (): View => {
-  try {
-    const v = localStorage.getItem('mindset-view') as View | null
-    if (v && VIEWS.some((x) => x.id === v)) return v
-  } catch {}
-  return 'board'
-}
-const view = ref<View>(readView())
-watch(view, (v) => {
-  try {
-    localStorage.setItem('mindset-view', v)
-  } catch {}
-})
 
 const nav = [
   { id: 'overview', label: 'о проекте' },
@@ -233,21 +211,7 @@ const links = [
 </script>
 
 <template>
-  <div class="mb" :data-view="view">
-    <!-- ВРЕМЕННО: переключатель вариантов вёрстки -->
-    <div class="mb-viewsw" role="group" aria-label="Вариант вёрстки (временно)">
-      <button
-        v-for="v in VIEWS"
-        :key="v.id"
-        type="button"
-        :class="{ on: view === v.id }"
-        :aria-pressed="view === v.id"
-        @click="view = v.id"
-      >
-        {{ v.label }}
-      </button>
-    </div>
-
+  <div class="mb">
     <!-- Обложка: заголовок, большой телефон с главным экраном, ключевые факты -->
     <section class="mb-cover">
       <div class="mb-cv-left">
@@ -547,7 +511,8 @@ const links = [
     <section id="team" class="mb-board violet">
       <div class="mb-bh">
         <div class="mb-bl"><span class="mb-bno">{07}</span><span class="mb-bey">Команда и запуск</span></div>
-        <h2>От гипотез <span>до 100% пользователей</span></h2>
+        <!-- <wbr> — чтобы на узком экране «пользователей» могло уйти на следующую строку -->
+        <h2>От гипотез <span>до 100%<wbr /> пользователей</span></h2>
       </div>
       <div class="mb-pipe mb-ind">
         <template v-for="(step, i) in pipeline" :key="step">

@@ -1,0 +1,631 @@
+/*
+ * Кейс Staylo: свои блоки поверх доски из board.css (префикс st-).
+ * Схемы интерфейса — светлые карточки с тёмным текстом, как настоящий экран
+ */
+
+/* ---------- схема интерфейса ---------- */
+.st-ui {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px;
+  border-radius: 26px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 15px;
+  line-height: 1.3;
+  box-shadow: 0 40px 70px -40px rgb(0 0 0 / 0.55);
+}
+
+.st-ui small {
+  display: block;
+  color: #8b8799;
+  font-size: 13px;
+}
+
+.st-ui .mb-kick {
+  color: #6f6c7d;
+}
+
+.st-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.st-row b {
+  flex: none;
+  font-weight: 600;
+}
+
+.st-total {
+  padding-top: 12px;
+  border-top: 1px solid rgb(31 29 43 / 0.1);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.st-total b {
+  font-weight: 800;
+}
+
+.st-dep {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #efeafd;
+}
+
+.st-free,
+.st-warn {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.st-warn {
+  background: #fbe4e2;
+  color: #a3352d;
+}
+
+.st-free-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+}
+
+.st-btn {
+  display: block;
+  padding: 14px;
+  border-radius: 999px;
+  background: var(--color-brand);
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+
+.st-btn.load {
+  opacity: 0.7;
+}
+
+.st-btn.off {
+  background: #e7e5ee;
+  color: #a09dae;
+}
+
+.st-step {
+  color: var(--color-brand);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.st-uih {
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.st-sum {
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: #f2f1f6;
+}
+
+.st-field {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid #dddae6;
+  border-radius: 14px;
+  color: #8b8799;
+}
+
+.st-field.focus {
+  border: 2px solid var(--color-brand);
+  color: var(--color-ink);
+}
+
+.st-field.err {
+  border-color: #e0574b;
+  background: #fdf1f0;
+  color: #c2392d;
+}
+
+.st-pay::after {
+  content: '›';
+  float: right;
+}
+
+.st-check::before {
+  content: '✓';
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 10px;
+  border-radius: 6px;
+  background: var(--color-brand);
+  color: #fff;
+  font-size: 12px;
+}
+
+.st-in {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.st-cap {
+  display: block;
+  margin-top: 12px;
+  color: var(--mb-mute);
+  font-size: 13px;
+}
+
+/* Схема стоимости на обложке — вместо телефона */
+.st-cv-card {
+  align-self: center;
+  width: 100%;
+  max-width: 380px;
+}
+
+@media (min-width: 1024px) {
+  .st-cv-card {
+    grid-column: 2;
+    grid-row: 1;
+    width: 380px;
+    margin: 64px 0;
+  }
+}
+
+/* ---------- о проекте: ключевые метрики ---------- */
+.st-kpis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  align-self: start;
+}
+
+.st-kpis > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 190px;
+  padding: 20px;
+  border-radius: 26px;
+  background: rgb(255 255 255 / 0.07);
+}
+
+.st-kpis .key {
+  background: radial-gradient(80% 70% at 30% 80%, #2b1a73 0, #6a4fe0 55%, #8b6ff0 100%);
+}
+
+.st-kpis span {
+  font-size: 15px;
+  line-height: 1.3;
+}
+
+.st-kpis b {
+  margin-top: auto;
+  font-size: 40px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.st-kpis em {
+  color: rgb(255 255 255 / 0.65);
+  font-size: 14px;
+  font-style: normal;
+}
+
+@media (min-width: 640px) {
+  .st-kpis b {
+    font-size: 52px;
+  }
+
+  .st-kpis > div {
+    min-height: 240px;
+  }
+}
+
+/* ---------- таблицы ---------- */
+.st-table > div {
+  display: grid;
+  gap: 4px 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--mb-line);
+}
+
+.st-table b {
+  font-weight: 600;
+}
+
+.st-table > div > span {
+  color: var(--mb-mute2);
+}
+
+.st-table .st-th {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .st-table > div {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .st-table .st-th {
+    display: grid;
+    padding-top: 0;
+    border-top: 0;
+    color: var(--mb-mute);
+    font-size: 14px;
+  }
+
+  .st-table .st-th span {
+    color: inherit;
+  }
+}
+
+.dark .st-table > div {
+  border-color: var(--mb-dark-line);
+}
+
+.dark .st-table > div > span {
+  color: var(--mb-dark-mute);
+}
+
+/* ---------- инсайты, проблема, JTBD ---------- */
+/* Инсайты 2×2 — без высокой минимальной высоты из Mindset */
+@media (min-width: 1024px) {
+  .st-ins {
+    min-height: 0;
+  }
+}
+
+.st-biz {
+  margin-top: 8px;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.st-biz li::before {
+  color: rgb(255 255 255 / 0.6);
+}
+
+.st-chain span {
+  white-space: normal;
+}
+
+.st-chain span.k {
+  background: #e0574b;
+}
+
+.st-job .mb-lg {
+  color: var(--mb-mute2);
+  font-size: 22px;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.st-job .mb-lg b {
+  color: var(--mb-text);
+  font-weight: 700;
+}
+
+.st-dirs {
+  margin-top: 0;
+}
+
+.st-dirs > div {
+  border-color: var(--mb-dark-line);
+}
+
+/* ---------- сценарии ---------- */
+.st-asis {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.st-asis > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.st-asis .mb-flow span {
+  white-space: normal;
+}
+
+.st-proc {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-proc li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px;
+  border-radius: 26px;
+  background: var(--mb-surface);
+}
+
+.st-proc i {
+  font-size: 40px;
+  font-style: normal;
+  line-height: 1;
+  color: var(--color-brand);
+}
+
+.st-proc b {
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}
+
+.st-proc span {
+  color: var(--mb-mute2);
+  font-size: 14.5px;
+}
+
+@media (min-width: 640px) {
+  .st-proc {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .st-proc {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* ---------- решения ---------- */
+.st-sol {
+  display: grid;
+  gap: 28px;
+  margin-bottom: 64px;
+}
+
+.st-sol-t {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 460px;
+}
+
+.st-sol-t h4 {
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.st-sol-t p {
+  color: var(--mb-mute2);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.st-sol-t .mb-dots {
+  font-size: 17px;
+}
+
+.st-sol-v {
+  width: 100%;
+  max-width: 420px;
+}
+
+.st-co {
+  display: grid;
+  gap: 14px;
+  max-width: 820px;
+}
+
+@media (min-width: 768px) {
+  .st-co {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+@media (min-width: 1024px) {
+  .st-sol {
+    grid-template-columns: 280px minmax(0, 1fr);
+    column-gap: 32px;
+    margin-bottom: 80px;
+  }
+
+  .st-sol-t {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .st-sol-v {
+    grid-column: 2;
+  }
+
+  .st-sol-t h4 {
+    font-size: 36px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .st-sol {
+    grid-template-columns: 280px minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .st-sol-v {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
+
+  .st-co {
+    grid-column: 2 / 4;
+    grid-row: 2;
+    justify-self: stretch;
+    max-width: none;
+  }
+}
+
+.mt-14 {
+  margin-top: 14px;
+}
+
+/* Тестирование */
+.st-test {
+  display: grid;
+  gap: 24px;
+}
+
+.st-eight {
+  margin-top: 0;
+}
+
+.st-tasks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0 0 0 1.4em;
+  font-size: 17px;
+}
+
+.st-tasks li::marker {
+  color: var(--color-brand);
+  font-weight: 700;
+}
+
+@media (min-width: 1100px) {
+  .st-test {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.st-fix .mb-now {
+  margin-top: auto;
+}
+
+/* ---------- системный подход ---------- */
+.st-kit {
+  display: grid;
+  gap: 14px;
+}
+
+.st-kit .st-ui {
+  box-shadow: none;
+}
+
+@media (min-width: 640px) {
+  .st-kit {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .st-kit {
+    grid-template-columns: repeat(4, 1fr);
+    align-items: start;
+  }
+}
+
+/* ---------- результаты ---------- */
+@media (min-width: 768px) {
+  .st-nums {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .st-nums {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+
+.st-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.st-bars div {
+  display: grid;
+  grid-template-columns: 52px 1fr 54px;
+  align-items: center;
+  gap: 10px;
+}
+
+.st-bars small {
+  color: rgb(255 255 255 / 0.75);
+  font-size: 13px;
+}
+
+.st-bars i {
+  height: 12px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.35);
+}
+
+.st-bars i.on {
+  background: var(--color-accent);
+}
+
+.mb-nums .st-bars em {
+  color: #fff;
+  font-size: 16px;
+}
+
+.st-dots {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.st-dots div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.st-dots i {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--mb-dark-line);
+  color: #cfccd9;
+  font-size: 18px;
+  font-style: normal;
+}
+
+.st-dots .on i {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.st-dots small {
+  margin-left: 6px;
+  color: var(--mb-dark-mute);
+  font-size: 14px;
+}
+
+/* Знак в конце: «o» — лаймовый круг */
+.st-endmark i {
+  width: 0.5em;
+  height: 0.5em;
+  margin: 0 0 0.04em 0.06em;
+  border-radius: 50%;
+  background: var(--color-accent);
+}

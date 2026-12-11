@@ -5,7 +5,7 @@
  * Классы с префиксом mb-, чтобы не пересекаться со стилями остального сайта
  */
 .mb {
-  /* Цвета доски — переменные, чтобы варианты вёрстки (data-view) их переопределяли */
+  /* Цвета доски — переменные; под тёмный фон переопределены в конце файла */
   --mb-bg: #fff;
   --mb-text: var(--color-ink);
   --mb-surface: #f2f1f6;
@@ -344,7 +344,7 @@
 @media (min-width: 1024px) {
   .mb-bh {
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 280px minmax(0, 1fr);
     align-items: start;
     column-gap: 32px;
     row-gap: 0;
@@ -1067,6 +1067,13 @@
   transform: rotate(6deg);
 }
 
+/* На телефоне повёрнутые крайние экраны вылезали за край страницы — веер чуть уже */
+@media (max-width: 639px) {
+  .mb-fan {
+    width: calc(100% - 48px);
+  }
+}
+
 @media (min-width: 640px) {
   .mb-ab-lead {
     font-size: 34px;
@@ -1088,13 +1095,13 @@
 /* Решения */
 .mb-sols {
   display: grid;
-  gap: 48px 14px;
+  gap: 56px 32px;
 }
 
 .mb-sol {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 16px;
 }
 
 .mb-sol > .mb-ph {
@@ -1110,6 +1117,7 @@
 }
 
 .mb-sol h4 {
+  margin-bottom: 6px;
   font-size: 23px;
   font-weight: 800;
   line-height: 1.08;
@@ -1119,12 +1127,12 @@
 .mb-sol ul {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 14px;
   margin: 0;
   padding: 0;
   color: var(--mb-mute2);
   font-size: 14.5px;
-  line-height: 1.4;
+  line-height: 1.5;
   list-style: none;
 }
 
@@ -1944,12 +1952,10 @@
 
 
 /*
- * ВРЕМЕННО — варианты вёрстки кейса (переключатель в MindsetCase.vue, атрибут data-view):
- * board — белая доска (по умолчанию), glass — каждый раздел в фиолетовом стекле,
- * open — без «бенто», всё прямо на тёмном фоне страницы.
+ * Кейс без подложек: всё прямо на тёмном фоне страницы, разделы отделены линией.
+ * Цвета доски переопределены под тёмный фон
  */
-.mb[data-view='glass'],
-.mb[data-view='open'] {
+.mb {
   --mb-bg: transparent;
   --mb-text: var(--color-fg);
   --mb-surface: rgb(255 255 255 / 0.07);
@@ -1959,69 +1965,25 @@
   overflow: visible;
   border-radius: 0;
 }
-/* Белые плитки на тёмном — делаем полупрозрачными, тёмный текст — светлым */
-.mb[data-view='glass'] :is(.sky .mb-tile, .mb-quote, .mb-task),
-.mb[data-view='open'] :is(.sky .mb-tile, .mb-quote, .mb-task) {
+/* Белые плитки на тёмном — полупрозрачные, тёмный текст — светлый */
+.mb :is(.sky .mb-tile, .mb-quote, .mb-task) {
   background: var(--mb-surface);
   color: var(--mb-text);
 }
-.mb[data-view='glass'] :is(.mb-now, .mb-sol li b),
-.mb[data-view='open'] :is(.mb-now, .mb-sol li b) {
+/* «Стало» остаётся тёмным на лаймовой плашке */
+.mb .mb-sol li b {
   color: var(--mb-text);
 }
-/* На фоне: разделы без подложек, отделены линией */
-.mb[data-view='open'] :is(.mb-board, .mb-board.sky, .mb-board.dark, .mb-board.violet) {
+.mb :is(.mb-board, .mb-board.sky, .mb-board.dark, .mb-board.violet) {
   background: transparent;
   border-top: 1px solid var(--mb-line);
 }
-.mb[data-view='open'] .mb-cover {
+.mb .mb-cover,
+.mb .mb-board {
   padding-inline: 0;
 }
-.mb[data-view='open'] .mb-board {
-  padding-inline: 0;
-}
 
-/* Стекло: каждый раздел — отдельная фиолетовая карточка, как на главной */
-.mb[data-view='glass'] {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.mb[data-view='glass'] :is(.mb-cover, .mb-board, .mb-board.sky, .mb-board.dark, .mb-board.violet) {
-  border-top: 0;
-  border-radius: 32px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(64px) saturate(180%);
-  -webkit-backdrop-filter: blur(64px) saturate(180%);
-}
-.mb[data-view='glass'] .mb-board.dark {
-  background: rgb(20 17 34 / 0.75);
-}
-
-.mb-viewsw {
-  position: fixed;
-  left: 16px;
-  bottom: 16px;
-  z-index: 9995;
-  display: flex;
-  gap: 2px;
-  padding: 4px;
-  border-radius: 999px;
-  background: rgb(20 17 34 / 0.9);
-  backdrop-filter: blur(12px);
-  font: 600 13px/1 var(--font-sans);
-}
-.mb-viewsw button {
-  padding: 10px 14px;
-  border-radius: 999px;
-  color: rgb(255 255 255 / 0.75);
-}
-.mb-viewsw button.on {
-  background: var(--color-accent);
-  color: var(--color-ink);
-}
-
-/* Кнопка «Все проекты» на обложке — в цвет плиток текущего варианта */
+/* Кнопка «Все проекты» на обложке — в цвет плиток */
 .mb .mb-back {
   background: var(--mb-surface);
   color: var(--mb-text);
